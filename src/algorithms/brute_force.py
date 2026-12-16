@@ -35,35 +35,28 @@ class BruteForce(BaseAlgorithm):
             tuple[str, int]: The longest common subsequence and its
                              length, respectively.
         """
-        all_possibilities = []
         subsequences = self._create_subsequences(sequence_a)
+        longest = ''
 
         # Evaluate each generated subsequence against the second sequence.
         for subsequence in subsequences:
-            idx_list = [-1]
-            char_list = []
-            i = 0
+            last_idx = -1
+            matched = 0
 
-            while i < len(subsequence):
+            for char_a in subsequence:
                 for j, char_b in enumerate(sequence_b):
-
-                    # Ensure that matched characters preserve their
-                    # relative order in the second sequence.
-                    if subsequence[i] == char_b and j > idx_list[-1]:
-                        char_list.append(char_b)
-                        idx_list.append(j)
+                    if char_a == char_b and j > last_idx:
+                        last_idx = j
+                        matched += 1
                         break
 
-                i += 1
-
             # A candidate is valid only if all its characters are matched.
-            if len(char_list) == len(subsequence):
-                all_possibilities.append(
-                    ("".join(char_list), len(idx_list) - 1)
-                )
+            if matched == len(subsequence):
+                if len(subsequence) > len(longest):
+                    longest = subsequence
 
-        # Select the valid subsequence with the maximum length.
-        return max(all_possibilities, key=lambda x: x[1])
+        return longest, len(longest)
+
 
     def _create_subsequences(self, sequence: str) -> list[str]:
         """Generates all possible subsequences of the given sequence.
