@@ -4,7 +4,7 @@ This module provides the `BruteForce` class, which generates all possible
 subsequences of the first sequence and checks their existence in the
 second sequence to determine the longest common subsequence.
 
-Author: Hassan Darwish
+Author: Yousef Tantawy
 Date: December 2026
 """
 
