@@ -60,14 +60,11 @@ class Runner:
         peak_memory_values: list[int] = []
 
         # Collect performance measurements over multiple repetitions.
-        for i in range(self.repetitions):
-            execution_times.append(
-                self.metrics.measure_execution_time(
-                    algorithm,
-                    sequence_a,
-                    sequence_b
-                )
+        for _ in range(self.repetitions):
+            elapsed_ms, (subsequence, length) = self.metrics.measure_execution(
+                algorithm, sequence_a, sequence_b
             )
+            execution_times.append(elapsed_ms)
 
             # Measure memory independently to prevent tracing
             # overhead from affecting execution time measurements.
@@ -90,5 +87,7 @@ class Runner:
             len(sequence_a),
             len(sequence_b),
             mean_execution_times,
-            mean_peak_memory_values
+            mean_peak_memory_values,
+            subsequence,
+            length
         )

@@ -21,12 +21,13 @@ class BenchmarkResult:
         execution_time_ms (float): The execution time in milliseconds.
         peak_memory_bytes (int): The peak allocated memory measured
                                  during execution, expressed in bytes.
-        character_comparisons (int): The total number of character
-                                     comparisons performed during
-                                     execution.
+        subsequence (str): The LCS returned by the algorithm.
+        length (int): The length of the returned subsequence.
     """
     algorithm: str
     input_size_a: int
     input_size_b: int
     execution_time_ms: float
     peak_memory_bytes: int
+    subsequence: str = ""
+    length: int = 0

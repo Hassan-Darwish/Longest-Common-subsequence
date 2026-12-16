@@ -34,16 +34,27 @@ class Metrics:
             float: The execution time in milliseconds.
         """
 
-        # Record the starting time using a high-resolution timer.
+        elapsed_ms, _ = self.measure_execution(algorithm, sequence_a, sequence_b)
+        return elapsed_ms
+
+    def measure_execution(
+        self, algorithm: BaseAlgorithm, sequence_a: str, sequence_b: str
+    ) -> tuple[float, tuple[str, int]]:
+        """Times one execution and retains the algorithm's result.
+
+        Args:
+            algorithm: The algorithm to be evaluated.
+            sequence_a: The first input sequence.
+            sequence_b: The second input sequence.
+
+        Returns:
+            The execution time in milliseconds and the algorithm's
+            subsequence and length tuple.
+        """
         start_time = time.perf_counter()
-
-        algorithm.solve(sequence_a, sequence_b)
-
-        # Record the completion time of the algorithm.
+        solution = algorithm.solve(sequence_a, sequence_b)
         end_time = time.perf_counter()
-
-        # Convert the elapsed time from seconds to milliseconds.
-        return (end_time - start_time) * 1000
+        return (end_time - start_time) * 1000, solution
 
     def measure_peak_memory(self, algorithm: BaseAlgorithm, sequence_a: str, sequence_b: str) -> int:
         """Measures the peak memory allocation of an LCS algorithm.
