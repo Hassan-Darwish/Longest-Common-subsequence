@@ -1,40 +1,39 @@
 # LCS Algorithm Analyzer
 
-Compare Brute Force, Recursive, Memoization, and Tabulation on the same pair of sequences. The desktop app displays each algorithm's longest common subsequence, its length, and two performance charts.
+A Tkinter desktop app for comparing four Longest Common Subsequence (LCS) algorithms on the same inputs. It displays the subsequence and length returned by each algorithm, plus Matplotlib bar charts for runtime and peak memory.
 
-## Run the app
+An LCS keeps characters in their original order, with gaps allowed. For example, `AAGTG` and `AACG` share an LCS of `AAG` with length 3. Different algorithms can return different subsequences when several answers have the same maximum length.
 
-Use Python 3.12, which is the version used to verify the app. Python needs Tk support. Run `python -m tkinter` to check that Tk opens a window.
+## Setup
+
+The app was verified with Python 3.12. Run `python -m tkinter` to check that your Python installation has Tkinter. From the repository root, install the dependencies and launch the app.
 
 ```sh
 python -m pip install -r requirements.txt
 python main.py
 ```
 
-## Run a comparison
+## Compare algorithms
 
-1. Choose **Custom** to enter two strings or **Random** to generate two uppercase strings of the requested lengths.
-2. Select at least one algorithm and enter the repetitions per metric. The default is five and the allowed range is 1–20.
-3. Click **Run comparison**. The table shows each result, with runtime in milliseconds and mean peak traced memory in KiB. The input fields under **Last run** show the exact pair used, including the generated strings from a random run.
+1. Choose **Custom** to enter the two sequences or **Random** to generate uppercase strings of the requested lengths.
+2. Select any combination of **Brute Force**, **Recursive**, **Memoization**, and **Tabulation**. Set the repetition count from 1 to 20. The default is 5.
+3. Click **Run comparison**. The table shows each solution, and the charts compare mean runtime in milliseconds and mean peak traced memory in KiB. The **Last run** fields show the exact inputs used.
 
-Inputs are case-sensitive and can be empty. Spaces in custom sequences count as characters. An empty result is shown as `''`. When two algorithms return different subsequences of the same maximum length, both may be correct.
+Custom input is case-sensitive and accepts spaces and empty strings.
 
-| Limit | Applies to |
+| Scope | Input limit |
 | --- | --- |
-| 200 characters per sequence | All comparisons |
-| 12 characters in sequence A | Brute Force |
-| 18 characters combined when both sequences are nonempty | Recursive |
+| All algorithms | 200 characters per sequence |
+| Brute Force | 12 characters in sequence A |
+| Recursive | 18 characters across both sequences when both are nonempty |
 
-Each repetition runs the algorithm once for timing and again for peak traced memory. The charts report arithmetic means. Memory refers to allocations tracked by Python's `tracemalloc` and is expressed in KiB (1,024 bytes).
+For a quick demonstration, run all four algorithms with `AAGTG` and `AACG`. For longer inputs, select Memoization and Tabulation.
 
-## Tests
+## Read the measurements
 
-```sh
-python -m pip install pytest
-python -m pytest
-```
+Each repetition runs the algorithm twice. The timing run uses a high-resolution clock without memory tracing. The memory run uses Python's `tracemalloc` to measure peak traced allocations. The app averages these samples separately. One KiB equals 1,024 bytes.
 
-## Project notes
+## Project documentation
 
 - [Problem definition](docs/problem_definition.md)
 - [Algorithm analysis](docs/algorithm_analysis.md)
